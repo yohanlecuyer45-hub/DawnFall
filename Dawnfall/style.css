@@ -1,0 +1,126 @@
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fond général noir (espace) */
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #000000; /* noir de l'espace */
+}
+
+/* Conteneur principal */
+.page-container {
+    min-height: 100vh;
+    width: 100%;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 0 10px; /* petites bandes sur les côtés */
+
+    /* Image de fond de la Terre */
+    background-image: url('Terre/Terre.png'); /* chemin relatif vers ton image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Petites bandes style galaxy sur les côtés */
+.page-container::before,
+.page-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 15px; /* largeur des bandes */
+    background: linear-gradient(180deg, #000000 0%, #111111 50%, #000000 100%);
+}
+
+.page-container::before {
+    left: 0;
+}
+
+.page-container::after {
+    right: 0;
+}
+
+/* Bande noire en haut encore plus fine */
+.header {
+    text-align: center;
+    font-size: 48px;
+    font-weight: bold;
+    background-color: #000000; /* fond noir */
+    color: #ffffff;
+    padding: 10px 0; /* réduit encore la hauteur */
+    width: 100%; /* pleine largeur */
+    position: relative;
+    z-index: 2;
+}
+
+/* Contenu principal */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Sous-titre */
+.subtitle {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #ffffff; /* texte blanc sur image */
+}
+
+/* Bouton téléchargement */
+.download-btn {
+    display: inline-block;
+    padding: 20px 50px;
+    font-size: 24px;
+    color: white;
+    background-color: #ff8c00;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.download-btn:hover {
+    background-color: #ff6a00;
+    transform: scale(1.05);
+}
+
+.download-btn:active {
+    transform: scale(0.95);
+}
+
+/* Bouton pendant téléchargement */
+.download-btn.loading {
+    background-color: #999999;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Texte mise à jour */
+.update-text {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+/* Bande galaxy en bas */
+.footer {
+    background: linear-gradient(90deg, #000000 0%, #222222 50%, #000000 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
